@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Student Mental Health Support</title>
+    <meta name="description" content="Explore our comprehensive mental health services for students including counseling, workshops, and peer support programs">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <img src="logo.png" id="logo" alt="Student Mental Health Support Logo" width="200" height="80">
+        
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="Home page.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html" aria-current="page">Services</a></li>
+                <li><a href="tips.html">Wellness Tips</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <div class="icons">
+            <button id="search-toggle" aria-label="Search" aria-expanded="false">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+            <button id="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+            <button id="menu-toggle" aria-label="Menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Form -->
+    <div class="search-form" role="search" aria-hidden="true">
+        <form>
+            <label for="search-box" class="visually-hidden">Search resources</label>
+            <input type="search" id="search-box" placeholder="Search resources...">
+            <button type="submit" aria-label="Submit search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+        </form>
+    </div>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="services-hero" aria-labelledby="services-hero-heading">
+            <div class="services-hero-content">
+                <h1 id="services-hero-heading">Our Mental Health Services</h1>
+                <p>Comprehensive support designed for student success and wellbeing</p>
+            </div>
+        </section>
+
+        <!-- Counseling Services -->
+        <section class="service-section" id="counseling" aria-labelledby="counseling-heading">
+            <div class="section-header">
+                <h2 id="counseling-heading">Professional Counseling</h2>
+                <p>Confidential one-on-one support with licensed mental health professionals</p>
+            </div>
+            
+            <div class="service-grid">
+                <div class="service-content">
+                    <h3>Individual Therapy Sessions</h3>
+                    <p>Our licensed counselors provide evidence-based therapy tailored to student needs, including:</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Cognitive Behavioral Therapy (CBT)</li>
+                        <li><i class="fas fa-check-circle"></i> Mindfulness-Based Stress Reduction</li>
+                        <li><i class="fas fa-check-circle"></i> Solution-Focused Brief Therapy</li>
+                        <li><i class="fas fa-check-circle"></i> Trauma-Informed Care</li>
+                    </ul>
+                    
+                    <div class="service-details">
+                        <div class="detail-card">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Duration</h4>
+                                <p>50-minute sessions</p>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <h4>Availability</h4>
+                                <p>Monday-Friday, 9am-5pm</p>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-user-shield"></i>
+                            <div>
+                                <h4>Confidentiality</h4>
+                                <p>Strict privacy standards</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-cta">
+                        <a href="contact.html#appointment" class="btn btn-primary">Schedule Appointment</a>
+                    </div>
+                </div>
+                <div class="service-image">
+                    <img src="student.png" alt="Student having counseling session with professional" width="600" height="400">
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshops Section -->
+        <section class="service-section alt-bg" id="workshops" aria-labelledby="workshops-heading">
+            <div class="section-header">
+                <h2 id="workshops-heading">Wellness Workshops</h2>
+                <p>Interactive sessions to build skills and resilience</p>
+            </div>
+            
+            <div class="workshops-grid">
+                <article class="workshop-card">
+                    <div class="workshop-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Stress Management</h3>
+                    <p>Learn practical techniques to manage academic and personal stress effectively.</p>
+                    <ul class="workshop-details">
+                        <li><i class="fas fa-calendar"></i> Every Tuesday, 3-4pm</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Wellness Center Room 202</li>
+                    </ul>
+                </article>
+                
+                <article class="workshop-card">
+                    <div class="workshop-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Sleep Wellness</h3>
+                    <p>Improve sleep quality with science-backed strategies for better mental health.</p>
+                    <ul class="workshop-details">
+                        <li><i class="fas fa-calendar"></i> Biweekly Thursdays, 5-6pm</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Online via Zoom</li>
+                    </ul>
+                </article>
+                
+                <article class="workshop-card">
+                    <div class="workshop-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Healthy Relationships</h3>
+                    <p>Build and maintain fulfilling personal and academic relationships.</p>
+                    <ul class="workshop-details">
+                        <li><i class="fas fa-calendar"></i> Monthly, check schedule</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Student Union Room 305</li>
+                    </ul>
+                </article>
+                
+                <article class="workshop-card">
+                    <div class="workshop-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3>Time Management</h3>
+                    <p>Strategies to balance academics, work, and self-care without burnout.</p>
+                    <ul class="workshop-details">
+                        <li><i class="fas fa-calendar"></i> Every Wednesday, 12-1pm</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Library Seminar Room</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Peer Support Section -->
+        <section class="service-section" id="peer-support" aria-labelledby="peer-support-heading">
+            <div class="section-header">
+                <h2 id="peer-support-heading">Peer Support Programs</h2>
+                <p>Connection and understanding from trained student peers</p>
+            </div>
+            
+            <div class="service-grid reverse">
+                <div class="service-content">
+                    <h3>Student-to-Student Support</h3>
+                    <p>Our peer support program connects you with trained student counselors who understand the unique challenges of university life.</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature">
+                            <i class="fas fa-comments"></i>
+                            <div>
+                                <h4>Drop-In Hours</h4>
+                                <p>Casual conversations with peer supporters in the Student Union</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Peer Listening Line</h4>
+                                <p>After-hours support from trained student volunteers</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-hands-helping"></i>
+                            <div>
+                                <h4>Mentorship Program</h4>
+                                <p>Ongoing support from an experienced student mentor</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-cta">
+                        <a href="contact.html#peer-support" class="btn btn-primary">Connect with a Peer</a>
+                        <a href="about.html#peer-team" class="btn btn-secondary">Meet Our Peer Team</a>
+                    </div>
+                </div>
+                <div class="service-image">
+                    <img src="student.png" alt="Group of peer supporters smiling together" width="600" height="400">
+                </div>
+            </div>
+        </section>
+
+        <!-- Crisis Support Section - UPDATED VERSION -->
+        <section class="service-section emergency-section" id="crisis" aria-labelledby="crisis-heading">
+            <div class="section-header">
+                <h2 id="crisis-heading">Crisis Support</h2>
+                <p>Immediate help when you need it most</p>
+            </div>
+            
+            <div class="emergency-content">
+                <div class="emergency-card">
+                    <h3>24/7 Crisis Support</h3>
+                    <p>Immediate help for students experiencing mental health emergencies. All services are confidential.</p>
+                    
+                    <div class="emergency-contacts">
+                        <!-- Phone Support -->
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Crisis Hotline</h4>
+                                <p><a href="tel:+27813565133" class="emergency-link">+27 81 356 5133</a></p>
+                                <p class="contact-note">Available 24/7</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Text Support -->
+                        <div class="contact-method">
+                            <i class="fas fa-sms"></i>
+                            <div>
+                                <h4>Text Support</h4>
+                                <p>Text <strong>"HELP"</strong> to <strong>313131</strong></p>
+                                <p class="contact-note">Response within 15 minutes</p>
+                            </div>
+                        </div>
+                        
+                        <!-- In-Person Support -->
+                        <div class="contact-method">
+                            <i class="fas fa-building"></i>
+                            <div>
+                                <h4>In-Person Support</h4>
+                                <p><strong>Wellness Center</strong>, Room 101</p>
+                                <p class="contact-note">Mon-Fri: 8am-8pm<br>Sat-Sun: 10am-4pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="emergency-info">
+                        <h4>When to Use Crisis Services</h4>
+                        <ul class="crisis-reasons">
+                            <li><i class="fas fa-exclamation-circle"></i> Thoughts of harming yourself or others</li>
+                            <li><i class="fas fa-exclamation-circle"></i> Recent traumatic experience</li>
+                            <li><i class="fas fa-exclamation-circle"></i> Severe emotional distress</li>
+                            <li><i class="fas fa-exclamation-circle"></i> Concern for a friend's safety</li>
+                        </ul>
+                        
+                        <div class="additional-resources">
+                            <p><strong>After Hours:</strong> Visit your nearest hospital emergency room or call 911</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Groups Section -->
+        <section class="service-section" id="groups" aria-labelledby="groups-heading">
+            <div class="section-header">
+                <h2 id="groups-heading">Support Groups</h2>
+                <p>Shared experiences in a safe, confidential space</p>
+            </div>
+           
+            <div class="tab-content active" id="ongoing-tab" role="tabpanel">
+                <div class="groups-grid">
+                    <article class="group-card">
+                        <h3>General Support Group</h3>
+                        <p class="group-schedule"><i class="fas fa-calendar-day"></i> Every Monday, 3-5:00pm</p>
+                        <p>A space for students to share challenges and receive support from peers.</p>
+                        <div class="group-details">
+                            <span class="group-facilitator"><i class="fas fa-user-graduate"></i> Facilitated by Dr. Chen</span>
+                            <span class="group-location"><i class="fas fa-map-marker-alt"></i> Wellness Center Room 101</span>
+                        </div>
+                        <a href="#" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    
+                    <article class="group-card">
+                        <h3>Graduate Student Circle</h3>
+                        <p class="group-schedule"><i class="fas fa-calendar-day"></i> Every Wednesday, 5-6:30pm</p>
+                        <p>Support for the unique challenges of graduate school life.</p>
+                        <div class="group-details">
+                            <span class="group-facilitator"><i class="fas fa-user-graduate"></i> Facilitated by Peer Mentors</span>
+                            <span class="group-location"><i class="fas fa-map-marker-alt"></i> Online via Zoom</span>
+                        </div>
+                        <a href="#" class="btn-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+            
+            <div class="group-cta">
+                <p>Interested in starting a new support group?</p>
+                <a href="contact.html#new-group" class="btn">Propose a Group</a>
+            </div>
+        </section>
+
+        <!-- Service FAQ Section -->
+        <section class="faq-section" aria-labelledby="faq-heading">
+            <div class="section-header">
+                <h2 id="faq-heading">Service FAQs</h2>
+                <p>Common questions about our mental health services</p>
+            </div>
+            
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary>
+                        <h3>How much do counseling services cost?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+                    <div class="faq-content">
+                        <p>All counseling services are free for currently enrolled students. There are no session limits, though the frequency of sessions will be determined in consultation with your counselor based on clinical need.</p>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>
+                        <h3>Is my information confidential?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+                    <div class="faq-content">
+                        <p>Yes, all services are confidential within legal limits. Information about your participation in counseling cannot be disclosed without your written permission, except in situations where there is imminent danger to yourself or others, or in cases of abuse of children or vulnerable adults.</p>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>
+                        <h3>How do I know if I need counseling?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+                    <div class="faq-content">
+                        <p>Counseling can be helpful for many concerns including persistent sadness or anxiety, difficulty concentrating, relationship problems, academic stress, traumatic experiences, or simply wanting personal growth. If you're unsure, you can schedule a brief consultation to discuss whether counseling might be helpful for you.</p>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>
+                        <h3>Can I request a counselor of a specific gender or background?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+                    <div class="faq-content">
+                        <p>Yes, we will make every effort to match you with a counselor who meets your preferences. While we can't guarantee specific counselors due to scheduling limitations, we prioritize student comfort in the counseling relationship.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="faq-cta">
+                <p>Have more questions?</p>
+                <a href="contact.html" class="btn">Contact Our Team</a>
+            </div>
+        </section>
+
+        <!-- Service CTA Section -->
+        <section class="service-cta-section" aria-labelledby="service-cta-heading">
+            <div class="cta-content">
+                <h2 id="service-cta-heading">Ready to Get Started?</h2>
+                <p>Take the first step toward better mental health today</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-large">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Student Mental Health Support Logo" width="150" height="60">
+                <p>Supporting student mental wellbeing and success</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <ul>
+                    <li><a href="Home page.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="tips.html">Wellness Tips</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+           
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Student Mental Health Support. All rights reserved.</p>
+            <p>In case of emergency, please call 911 or visit your nearest emergency room.</p>
+            <nav aria-label="Legal navigation">
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

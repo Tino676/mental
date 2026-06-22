@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Calculator - Student Mental Health Support</title>
+    <meta name="description" content="Calculate your optimal sleep times based on sleep cycles for better rest and mental health">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Additional styles specific to sleep calculator */
+        .calculator-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .calculator-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .form-control {
+            padding: 0.8rem;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-family: var(--font);
+            font-size: 1rem;
+        }
+        
+        .results-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--primary-light);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            display: none;
+        }
+        
+        .results-title {
+            margin-top: 0;
+            color: var(--white);
+        }
+        
+        .sleep-times {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .sleep-time {
+            background-color: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .cycles {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .time {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        .sleep-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--secondary);
+            border-radius: var(--border-radius);
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                padding: 1rem;
+            }
+            
+            .sleep-times {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <img src="logo.png" id="logo" alt="Student Mental Health Support Logo" width="200" height="80">
+        
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="Home page.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html">Services</a></li>
+               
+                <li><a href="tips.html">Wellness Tips</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <div class="icons">
+            <button id="search-toggle" aria-label="Search" aria-expanded="false">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+            <button id="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+            <button id="menu-toggle" aria-label="Menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Form -->
+    <div class="search-form" role="search" aria-hidden="true">
+        <form>
+            <label for="search-box" class="visually-hidden">Search resources</label>
+            <input type="search" id="search-box" placeholder="Search resources...">
+            <button type="submit" aria-label="Submit search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+        </form>
+    </div>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="calculator-hero" aria-labelledby="calculator-hero-heading">
+            <div class="hero-content">
+                <h1 id="calculator-hero-heading">Sleep Cycle Calculator</h1>
+                <p>Calculate your optimal bedtime or wake-up time based on 90-minute sleep cycles</p>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section" aria-labelledby="calculator-heading">
+            <div class="calculator-container">
+                <h2 id="calculator-heading">Find Your Perfect Sleep Schedule</h2>
+                <p>Complete sleep cycles last about 90 minutes. Waking up at the end of a sleep cycle helps you feel more refreshed.</p>
+                
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="calculation-type">I want to calculate:</label>
+                        <select id="calculation-type" class="form-control">
+                            <option value="wake-up">My wake-up time</option>
+                            <option value="bedtime">My bedtime</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="bedtime-group">
+                        <label for="wake-up-time">When do you want to wake up?</label>
+                        <input type="time" id="wake-up-time" class="form-control" value="07:00">
+                    </div>
+                    
+                    <div class="form-group" id="wakeup-group" style="display:none">
+                        <label for="bedtime">When will you go to bed?</label>
+                        <input type="time" id="bedtime" class="form-control" value="23:00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fall-asleep-time">How long does it typically take you to fall asleep? (minutes)</label>
+                        <input type="number" id="fall-asleep-time" class="form-control" min="5" max="60" value="15">
+                    </div>
+                    
+                    <button id="calculate-btn" class="btn btn-large">Calculate Sleep Times</button>
+                </div>
+                
+                <div class="results-container" id="results">
+                    <h3 class="results-title">Your Optimal Sleep Times</h3>
+                    <p id="results-description"></p>
+                    <div class="sleep-times" id="sleep-times">
+                        <!-- Results will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="sleep-info">
+                    <h3>Understanding Sleep Cycles</h3>
+                    <p>A complete sleep cycle lasts about 90 minutes and includes both REM (dream) sleep and non-REM sleep. Waking up at the end of a cycle (when sleep is lightest) helps you feel more refreshed than waking in the middle of deep sleep.</p>
+                    
+                    <h4>Tips for Better Sleep:</h4>
+                    <ul>
+                        <li>Try to get 5-6 complete sleep cycles (7.5-9 hours) each night</li>
+                        <li>Maintain a consistent sleep schedule, even on weekends</li>
+                        <li>Avoid screens 1 hour before bedtime</li>
+                        <li>Create a relaxing bedtime routine</li>
+                        <li>Keep your bedroom cool, dark and quiet</li>
+                    </ul>
+                    
+                    <a href="tips.html#sleep" class="btn-link">More sleep wellness tips <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Student Mental Health Support Logo" width="150" height="60">
+                <p>Supporting student mental wellbeing and success</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <ul>
+                    <li><a href="Home page.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                   
+                    <li><a href="tips.html">Wellness Tips</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Resource navigation">
+                <ul>
+                    <li><a href="resources/crisis.html">Crisis Support</a></li>
+                    <li><a href="resources/assessments.html">Self-Assessments</a></li>
+                    <li><a href="resources/articles.html">Educational Content</a></li>
+                    <li><a href="resources/events.html">Events Calendar</a></li>
+                </ul>
+            </nav>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Student Mental Health Support. All rights reserved.</p>
+            <p>In case of emergency, please call 911 or visit your nearest emergency room.</p>
+            <nav aria-label="Legal navigation">
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle between bedtime and wake-up time calculations
+            const calculationType = document.getElementById('calculation-type');
+            const bedtimeGroup = document.getElementById('bedtime-group');
+            const wakeupGroup = document.getElementById('wakeup-group');
+            
+            calculationType.addEventListener('change', function() {
+                if (this.value === 'wake-up') {
+                    bedtimeGroup.style.display = 'block';
+                    wakeupGroup.style.display = 'none';
+                } else {
+                    bedtimeGroup.style.display = 'none';
+                    wakeupGroup.style.display = 'block';
+                }
+            });
+            
+            // Calculate sleep times
+            document.getElementById('calculate-btn').addEventListener('click', function() {
+                const calculationType = document.getElementById('calculation-type').value;
+                const fallAsleepTime = parseInt(document.getElementById('fall-asleep-time').value);
+                const resultsContainer = document.getElementById('results');
+                const resultsDescription = document.getElementById('results-description');
+                const sleepTimesContainer = document.getElementById('sleep-times');
+                
+                // Clear previous results
+                sleepTimesContainer.innerHTML = '';
+                
+                let baseTime;
+                let isBedtimeCalculation;
+                
+                if (calculationType === 'wake-up') {
+                    // Calculate bedtimes based on wake-up time
+                    const wakeUpTime = document.getElementById('wake-up-time').value;
+                    baseTime = parseTime(wakeUpTime);
+                    isBedtimeCalculation = true;
+                    resultsDescription.textContent = `To wake up at ${formatTime(baseTime)}, you should try to fall asleep at one of these times:`;
+                } else {
+                    // Calculate wake-up times based on bedtime
+                    const bedtime = document.getElementById('bedtime').value;
+                    baseTime = parseTime(bedtime);
+                    isBedtimeCalculation = false;
+                    resultsDescription.textContent = `If you fall asleep at ${formatTime(baseTime)}, you should set your alarm for one of these times:`;
+                }
+                
+                // Add fall-asleep time to bedtime calculations
+                if (isBedtimeCalculation) {
+                    baseTime = addMinutes(baseTime, -fallAsleepTime);
+                }
+                
+                // Calculate and display 6 sleep cycles (reverse order for bedtime calculation)
+                const cycles = isBedtimeCalculation ? [6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6];
+                
+                cycles.forEach(cycle => {
+                    const cycleMinutes = cycle * 90;
+                    const resultTime = isBedtimeCalculation ? 
+                        addMinutes(baseTime, -cycleMinutes) : 
+                        addMinutes(baseTime, cycleMinutes + fallAsleepTime);
+                    
+                    const timeElement = document.createElement('div');
+                    timeElement.className = 'sleep-time';
+                    timeElement.innerHTML = `
+                        <div class="cycles">${cycle} sleep cycle${cycle !== 1 ? 's' : ''}</div>
+                        <div class="time">${formatTime(resultTime)}</div>
+                        <div>${cycle * 1.5} hours</div>
+                    `;
+                    
+                    sleepTimesContainer.appendChild(timeElement);
+                });
+                
+                // Show results
+                resultsContainer.style.display = 'block';
+                
+                // Scroll to results
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Helper functions for time calculations
+            function parseTime(timeString) {
+                const [hours, minutes] = timeString.split(':').map(Number);
+                return { hours, minutes };
+            }
+            
+            function formatTime(time) {
+                const period = time.hours >= 12 ? 'PM' : 'AM';
+                const hours12 = time.hours % 12 || 12;
+                return `${hours12}:${time.minutes.toString().padStart(2, '0')} ${period}`;
+            }
+            
+            function addMinutes(time, minutes) {
+                const date = new Date();
+                date.setHours(time.hours, time.minutes, 0, 0);
+                date.setMinutes(date.getMinutes() + minutes);
+                
+                // Handle crossing midnight
+                if (date.getDate() !== new Date().getDate()) {
+                    date.setDate(date.getDate() + (minutes > 0 ? 1 : -1));
+                }
+                
+                return {
+                    hours: date.getHours(),
+                    minutes: date.getMinutes()
+                };
+            }
+        });
+    </script>
+</body>
+</html>
